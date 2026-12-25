@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CIN &amp; LLPIN Checker | FileSure</title>
+  <meta name="description" content="Validate Indian company and LLP identification numbers in bulk. Decode CINs, find format errors by line and download the results.">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="sample" viewBox="0 0 24 24"><path d="M9 2q1 8 8 9-7 1-8 9-1-8-7-9 6-1 7-9ZM19 2v5m-2.5-2.5h5M18.5 16v6m-3-3h6"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 13q0 2 2 2h8q2 0 2-2l1-13m-9 4v7m4-7v7"/></symbol>
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3m4-4 3.5 3.5L17 9"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.4"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M3 16v3q0 2 2 2h14q2 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+<header><div class="row wrap">
+  <a class="brand" href="https://www.filesure.in/" target="_blank" rel="noopener"><img src="mark.svg" alt="">FileSure</a>
+  <nav><button id="guide"><svg><use href="#book"/></svg>Format guide</button>
+    <button id="theme" aria-label="Use dark theme"><svg><use href="#moon"/></svg></button></nav>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>CIN &amp; LLPIN Checker</h1>
+    <p>Validate and decode Indian company and LLP identification numbers in bulk.</p></div>
+    <img src="city.svg" alt="">
+  </section>
+  <form class="panel" novalidate>
+    <div class="row fieldhead">
+      <label for="numbers">Enter CINs or LLPINs</label>
+      <button type="button" id="try" class="link"><svg><use href="#sample"/></svg>Try sample data</button>
+    </div>
+    <div class="editor">
+      <div id="gutter" aria-hidden="true"><div></div></div>
+      <textarea rows="5" id="numbers" aria-describedby="helper" spellcheck="false" autocapitalize="characters" wrap="off" autocomplete="off" autocorrect="off" placeholder="L17110MH1973PLC019786&#10;AAA-1234&#10;U72900KA2015PTC081234"></textarea>
+      <div class="row meta" id="helper"><span>One number per line</span><span id="count">0 numbers</span></div>
+    </div>
+    <div role="alert" id="alert"></div>
+    <div class="row actions">
+      <span class="secure"><svg><use href="#lock"/></svg>Processed on your device</span>
+      <div><button type="button" id="clear"><svg><use href="#bin"/></svg>Clear</button>
+      <button class="primary" type="submit"><svg><use href="#scan"/></svg>Check numbers</button></div>
+    </div>
+    <noscript>Enable JavaScript to check identifiers on your device.</noscript>
+  </form>
+  <section class="panel" id="results" hidden aria-labelledby="result-title">
+    <div class="row"><h2 tabindex="-1" id="result-title">Results</h2>
+      <button class="link" id="export"><svg><use href="#download"/></svg>Download CSV</button></div>
+    <div class="filters" role="group" aria-label="Filter by format validity"></div>
+    <div id="list"></div>
+    <div class="row" id="pages" hidden><button id="prev">Previous</button><span aria-live="polite"></span><button id="next">Next</button></div>
+    <p class="note">A valid format doesn’t confirm registration or current status. Check <a href="https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html" target="_blank" rel="noopener">MCA master data</a> to verify a record.</p>
+  </section>
+  <section class="panel breakdown">
+    <div class="row">
+      <h2><svg><use href="#stack"/></svg>Number breakdown</h2>
+      <div class="switch" role="group" aria-label="Example format">
+        <button aria-pressed="true">CIN</button><button aria-pressed="false">LLPIN</button>
+      </div>
+    </div>
+    <div class="segments" id="cin">
+      <div><b>L</b>Listing status</div><div><b>17110</b>Industry code</div><div><b>MH</b>State</div><div><b>1973</b>Year</div><div><b>PLC</b>Company type</div><div><b>019786</b>Registration no.</div>
+    </div>
+    <div class="segments" id="llpin" hidden>
+      <div><b>AAA</b>Three letters</div><div><b>-</b>Hyphen</div><div><b>1234</b>Four digits</div>
+    </div>
+    <p id="llp-note" class="note" hidden>An LLPIN identifies a limited liability partnership. It doesn’t encode the state or incorporation year. Company listing status doesn’t apply.</p>
+  </section>
+</main>
+<footer class="wrap">Format validation only. Verify registration with the Ministry of Corporate Affairs (MCA).</footer>
+<dialog aria-labelledby="guide-title">
+  <div class="row"><h2 id="guide-title">Format guide</h2><button aria-label="Close guide"><svg><use href="#close"/></svg></button></div>
+  <p>Paste one identifier per line. You can mix both formats. Blank lines are skipped, and lowercase letters are accepted.</p>
+  <h3>CIN · Corporate Identity Number</h3>
+  <code>L17110MH1973PLC019786</code>
+  <dl id="parts">
+    <dt>L</dt><dd>L means listed, U means unlisted</dd>
+    <dt>17110</dt><dd>Five-digit industry code</dd>
+    <dt>MH</dt><dd>Registered state or territory, here Maharashtra</dd>
+    <dt>1973</dt><dd>Year of incorporation</dd>
+    <dt>PLC</dt><dd>Company type, here public limited</dd>
+    <dt>019786</dt><dd>Six-digit registration number</dd>
+  </dl>
+  <details><summary>Company type codes</summary><dl id="type-list"></dl></details>
+  <h3>LLPIN · Limited Liability Partnership Identification Number</h3>
+  <code>AAA-1234</code>
+  <p>Three letters, a hyphen and four digits. State and incorporation year require a registry lookup. Company listing status doesn’t apply to an LLP.</p>
+  <p class="note">This tool checks structure, recognised codes and plausible years. Only the MCA can confirm that a number was issued.</p>
+</dialog>
+</body></html>
