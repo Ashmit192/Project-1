@@ -54,7 +54,7 @@ label,h2{font-weight:660;font-size:1.125rem;letter-spacing:-.028em}
 #gutter{background:var(--shade);border-right:1px solid var(--line);color:var(--soft);font-size:.875rem;text-align:center;overflow:hidden;white-space:pre;user-select:none}
 textarea{display:block;border:none;resize:none;outline:none;color:var(--ink);background:var(--paper);padding-inline:18px;letter-spacing:.01em;overflow:auto}
 textarea::placeholder{color:#939aaf;opacity:1}
-.meta{background:var(--shade);border-top:1px solid var(--line);font-size:.84375rem;color:var(--soft);padding:10px 16px}
+.meta{grid-column:1/-1;background:var(--shade);border-top:1px solid var(--line);font-size:.84375rem;color:var(--soft);padding:10px 16px}
 #alert:not(:empty){margin-top:10px;color:var(--bad);font-size:.94rem}
 .actions{margin-top:22px}
 .actions>div{gap:17px}
