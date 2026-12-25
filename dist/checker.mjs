@@ -16,7 +16,7 @@ export const types = {
   PLC: 'Public limited', PTC: 'Private limited', OPC: 'One person company',
   GOI: 'Central government company', SGC: 'State government company',
   NPL: 'Non-profit (Section 8)', FTC: 'Subsidiary of a foreign company',
-  FLC: 'Foreign-owned company', GAP: 'Public company limited by guarantee',
+  FLC: 'Public subsidiary of a foreign company', GAP: 'Public company limited by guarantee',
   GAT: 'Private company limited by guarantee', ULL: 'Unlimited public company',
   ULT: 'Unlimited private company'
 };
@@ -26,7 +26,7 @@ function checkLLP(id) {
   if (id.length !== 8) errors.push(`An LLPIN needs 8 characters. Found ${[...id].length}.`);
   if (!/^[A-Z]{3}/.test(id)) errors.push('Positions 1–3 must be letters A–Z.');
   if (id[3] !== '-') errors.push('Use a hyphen (-) at position 4, as in AAA-1234.');
-  const suffix = id.slice(/^[0-9]/.test(id.slice(3)) && id.length === 7 ? 3 : 4);
+  const suffix = id.slice(id.length === 7 && /[0-9]/.test(id[3]) ? 3 : 4);
   if (!/^\d{4}$/.test(suffix)) errors.push('Use exactly 4 digits after the hyphen.');
   return {kind: 'LLPIN', entity: 'LLP', id, errors, valid: !errors.length};
 }
@@ -64,6 +64,7 @@ export function check(raw, currentYear = new Date().getFullYear()) {
   const input = raw.trim();
   // Only fold ASCII letters. Unicode uppercase can turn one character into two.
   const id = input.replace(/[a-z]/g, c => c.toUpperCase());
+  if (id.length <= 10 && id[3] === '-') return checkLLP(id);
   if (id.length === 21 || /^[LU]\d{2}/.test(id) || /^.\d{5}[A-Z]{2}/.test(id)) {
     return checkCompany(id, currentYear);
   }
