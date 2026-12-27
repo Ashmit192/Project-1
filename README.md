@@ -1,5 +1,7 @@
 # CIN & LLPIN Checker
 
+[Open the live checker](https://rawcdn.githack.com/Ashmit192/Project-1/89eb48be0d048a43ce993888a03a2b219c11d0e3/dist/index.html)
+
 A browser-only bulk format checker for Indian company and LLP identifiers. This is an independent design exercise for FileSure. No account, API key, external fonts, analytics or registry connection is required. Input stays in the page.
 
 ## Run locally
